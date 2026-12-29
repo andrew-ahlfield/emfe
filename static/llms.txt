@@ -1,13 +1,14 @@
-# EM Frequency Explorer
+# Emfe: EM Frequency Explorer
 
-> An interactive, zoomable explorer for the electromagnetic spectrum, from below
-> ELF through radio, microwave, infrared, visible light, ultraviolet, X-ray and
-> gamma, all on one continuous logarithmic frequency axis. Shows U.S. (FCC)
-> frequency allocations and amateur-radio licence classes. Free, open-source,
-> runs in the browser. Built and published by Exagrow (https://exagrow.com/).
+> Emfe, the EM Frequency Explorer, is an interactive FCC spectrum chart: a
+> zoomable explorer for the electromagnetic spectrum, from below ELF through
+> radio, microwave, infrared, visible light, ultraviolet, X-ray, and gamma, all
+> on one continuous logarithmic frequency axis. Shows U.S. (FCC) frequency
+> allocations and amateur-radio license classes. Free, open-source, runs in the
+> browser. Built and published by Exagrow (https://exagrow.com/).
 
 Live: https://emfe.exagrow.com/
-Source: https://github.com/wajeemba/emfe (Apache-2.0)
+Source: https://github.com/andrew-ahlfield/emfe (Apache-2.0)
 
 ## What it does
 
@@ -18,25 +19,28 @@ frequency (hertz) axis. You can:
 - Toggle "content layers" that group allocations by audience:
   consumer/everyday, amateur radio, navigation/aviation, government/satellite,
   and physical science.
-- Filter by amateur-radio operator licence class (FCC 47 CFR §97).
+- Filter by amateur-radio operator license class (FCC 47 CFR §97).
 - Inspect any band for its allocation, services, and licensing.
-- Deep-link any view via the URL query string (zoom, centre, layers, licence,
+- Deep-link any view via the URL query string (zoom, center, layers, license,
   theme, selection): shared links reproduce the exact view.
 
 ## Underlying data
 
-U.S. electromagnetic-spectrum allocations and licence classes, derived from the
+U.S. electromagnetic-spectrum allocations and license classes, derived from the
 FCC tables, presented on a continuous logarithmic axis. Allocations are bundled
 with the app (committed JSON snapshots); live FCC data is used when available and
 falls back to the snapshot otherwise.
 
 ## Common questions
 
+- **What is Emfe?** Emfe is the short name of the EM Frequency Explorer, an
+  interactive chart of the electromagnetic spectrum at https://emfe.exagrow.com/.
 - **What is this for?** Understanding what occupies each part of the EM
   spectrum (what we broadcast on, navigate by, and see) in one continuous picture.
 - **Whose allocations are shown?** The United States (FCC), including amateur
-  licence classes.
-- **Is it free?** Yes, free to use and open-source (Apache-2.0).
+  license classes.
+- **Is it free?** Yes, free to use and open-source: the code under Apache-2.0,
+  the data under CC BY 4.0.
 - **Who made it?** Exagrow (https://exagrow.com/), an AI consulting and systems
   firm in the Minneapolis–St. Paul area.
 

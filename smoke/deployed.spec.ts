@@ -22,7 +22,7 @@ test('loads clean and renders the spectrum', async ({ page }) => {
 
 	const resp = await page.goto('/');
 	expect(resp?.ok(), `document response was ${resp?.status()}`).toBeTruthy();
-	await expect(page).toHaveTitle(/Electromagnetic Spectrum/i);
+	await expect(page).toHaveTitle(/EM Frequency Explorer/i);
 
 	// The plot shell is always present (the skip-link target); its contents fill in once the width
 	// is measured. A visible axis/label <text> proves the client hydrated and actually drew the plot

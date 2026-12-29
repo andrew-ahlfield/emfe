@@ -64,7 +64,7 @@
 			<p class="credit">
 				Open source on
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href="https://github.com/wajeemba/emfe" target="_blank" rel="noreferrer noopener"
+				<a href="https://github.com/andrew-ahlfield/emfe" target="_blank" rel="noreferrer noopener"
 					>GitHub</a
 				>, code under
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
@@ -91,7 +91,7 @@
 			</p>
 		</section>
 
-		<footer>EM Frequency Explorer · v{version}</footer>
+		<footer>Emfe, the EM Frequency Explorer · v{version}</footer>
 	</div>
 </dialog>
 

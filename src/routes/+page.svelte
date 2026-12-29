@@ -232,13 +232,14 @@
 				'@type': 'WebApplication',
 				'@id': 'https://emfe.exagrow.com/#app',
 				name: 'EM Frequency Explorer',
+				alternateName: 'Emfe',
 				url: 'https://emfe.exagrow.com/',
 				applicationCategory: 'EducationalApplication',
 				applicationSubCategory: 'Reference',
 				operatingSystem: 'Any (modern web browser)',
 				browserRequirements: 'Requires JavaScript and a modern browser.',
 				description:
-					'An interactive, zoomable explorer for the electromagnetic spectrum: from below ELF through radio, light, X-ray and gamma, on one logarithmic frequency axis, with U.S. (FCC) allocations and licences.',
+					'Emfe is an interactive FCC spectrum chart: a zoomable explorer for the electromagnetic spectrum, from below ELF through radio, light, X-ray, and gamma, on one logarithmic frequency axis, with U.S. (FCC) allocations and licenses.',
 				isAccessibleForFree: true,
 				offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 				inLanguage: 'en',
@@ -251,9 +252,9 @@
 				'@id': 'https://emfe.exagrow.com/#dataset',
 				name: 'U.S. Electromagnetic Spectrum Allocations',
 				description:
-					'Frequency allocations and licence classes across the electromagnetic spectrum for the United States, derived from the FCC tables and presented on a continuous logarithmic frequency axis.',
+					'Frequency allocations and license classes across the electromagnetic spectrum for the United States, derived from the FCC tables and presented on a continuous logarithmic frequency axis.',
 				url: 'https://emfe.exagrow.com/',
-				license: 'https://www.apache.org/licenses/LICENSE-2.0',
+				license: 'https://creativecommons.org/licenses/by/4.0/',
 				isAccessibleForFree: true,
 				creator: { '@type': 'Organization', name: 'Exagrow', url: 'https://exagrow.com/' },
 				keywords: [
@@ -272,34 +273,34 @@
 <svelte:window onpopstate={onPopState} onkeydown={onKeydown} onclick={onBackgroundClick} />
 
 <svelte:head>
-	<title>EM Frequency Explorer: Electromagnetic Spectrum</title>
+	<title>Emfe: EM Frequency Explorer</title>
 	<meta
 		name="description"
-		content="An interactive, zoomable explorer for the electromagnetic spectrum: from below ELF through radio, light, X-ray and gamma, on one logarithmic frequency axis."
+		content="Emfe is an interactive FCC spectrum chart. Zoom through the whole electromagnetic spectrum, from radio to gamma rays, and see U.S. allocations and ham radio bands."
 	/>
 	<link rel="canonical" href="https://emfe.exagrow.com/" />
 	<meta name="robots" content="index, follow, max-image-preview:large" />
 
 	<!-- Open Graph / social + AI surfaces -->
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="EM Frequency Explorer" />
+	<meta property="og:site_name" content="Emfe" />
 	<meta
 		property="og:title"
-		content="EM Frequency Explorer: the whole electromagnetic spectrum, one scale"
+		content="Emfe, the EM Frequency Explorer: the whole electromagnetic spectrum, one scale"
 	/>
 	<meta
 		property="og:description"
-		content="Everything we broadcast, navigate by, and see: radio to gamma on one continuous logarithmic axis, with U.S. (FCC) allocations and licences."
+		content="Everything we broadcast, navigate by, and see: radio to gamma on one continuous logarithmic axis, with U.S. (FCC) allocations and licenses."
 	/>
 	<meta property="og:url" content="https://emfe.exagrow.com/" />
 	<meta property="og:image" content="https://emfe.exagrow.com/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="EM Frequency Explorer" />
+	<meta name="twitter:title" content="Emfe: EM Frequency Explorer" />
 	<meta
 		name="twitter:description"
-		content="An interactive, zoomable explorer for the electromagnetic spectrum: radio to gamma on one logarithmic axis, with U.S. (FCC) allocations."
+		content="An interactive FCC spectrum chart: radio to gamma on one logarithmic axis, with U.S. allocations and amateur radio bands."
 	/>
 	<meta name="twitter:image" content="https://emfe.exagrow.com/og-image.png" />
 
@@ -324,8 +325,11 @@
 				<div>
 					<h1>The Electromagnetic Spectrum</h1>
 					<p class="sub">
-						Everything we broadcast, navigate by, and see, on one continuous scale. Allocations and
-						licences shown for the U.S. (FCC).
+						Emfe is an interactive FCC spectrum chart.
+						<span class="sub-more"
+							>It shows everything we broadcast, navigate by, and see on one continuous scale, with
+							allocations and licenses for the United States.</span
+						>
 					</p>
 				</div>
 				<div class="readout">
@@ -640,7 +644,11 @@
 		h1 {
 			font-size: 19px;
 		}
+		/* Only the first sentence stays: it names the app, and search engines index the phone view. */
 		.sub {
+			font-size: 12px;
+		}
+		.sub-more {
 			display: none;
 		}
 		.readout {
@@ -678,6 +686,13 @@
 		}
 	}
 
+	/* Any short screen (landscape phones): no room for the intro at all. */
+	@media (max-height: 600px) {
+		.sub {
+			display: none;
+		}
+	}
+
 	/* Landscape phones: shrink the card chrome so the spectrum gets the height. */
 	@media (max-height: 600px) and (min-width: 721px) {
 		main {
@@ -688,9 +703,6 @@
 		}
 		header {
 			margin-bottom: 8px;
-		}
-		.sub {
-			display: none;
 		}
 	}
 </style>
