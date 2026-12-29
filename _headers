@@ -1,0 +1,14 @@
+# Copied into the build by @sveltejs/adapter-netlify, which adds its own rules after these.
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown"
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+/signals.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+/allocations.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+/data/*
+  Access-Control-Allow-Origin: *

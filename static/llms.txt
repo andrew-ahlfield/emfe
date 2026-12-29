@@ -10,6 +10,23 @@
 Live: https://emfe.exagrow.com/
 Source: https://github.com/andrew-ahlfield/emfe (Apache-2.0)
 
+## Read the data
+
+The chart is visual. These hold the same information as text, built from the same
+data. Asking for https://emfe.exagrow.com/ with `Accept: text/markdown` returns
+the overview.
+
+- [Overview](https://emfe.exagrow.com/index.md): spectrum regions, ITU bands, and
+  U.S. amateur radio privileges by license class. Start here.
+- [Signals](https://emfe.exagrow.com/signals.md): every signal and use on the
+  chart, with range, wavelength, notes, and source, plus channel plans.
+- [Allocations](https://emfe.exagrow.com/allocations.md): the radio services
+  allocated to each U.S. band, 8.3 kHz to 275 GHz.
+- [Signals as JSON](https://emfe.exagrow.com/data/signals.json) and
+  [allocations as JSON](https://emfe.exagrow.com/data/allocations.json):
+  frequencies in hertz, licensed CC BY 4.0.
+- [All tables on one web page](https://emfe.exagrow.com/table)
+
 ## What it does
 
 A single continuous view of the entire electromagnetic spectrum on a logarithmic

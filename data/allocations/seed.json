@@ -29,7 +29,7 @@
 		"layer": "gov",
 		"region": "radio",
 		"minLod": 2,
-		"note": "US Navy ELF: 76 Hz signalling (now retired) that penetrated seawater to reach deeply submerged submarines. The catch is speed: a few characters per *minute*, so it could never carry a real message. It was a 'bell ringer', a short coded alert telling a sub to come to periscope depth and receive full orders over the faster VLF link.",
+		"note": "US Navy ELF: 76 Hz signalling (now retired) that penetrated seawater to reach deeply submerged submarines. The catch is speed: a few characters per minute, so it could never carry a real message. It was a 'bell ringer', a short coded alert telling a sub to come to periscope depth and receive full orders over the faster VLF link.",
 		"source": "nasa-ems"
 	},
 	{
@@ -73,9 +73,9 @@
 		"layer": "amateur",
 		"region": "radio",
 		"minLod": 3,
-		"reqLicense": "technician",
-		"note": "2200 m: LF experimental; 1 W EIRP (effective radiated power), CW (Morse) and narrowband digital only.",
-		"source": "fcc-part97"
+		"reqLicense": "general",
+		"note": "2200 m: the lowest ham band, General class and up. Radiated power is capped at 1 W EIRP (equivalent isotropically radiated power), so contacts are mostly CW (Morse) and slow digital modes.",
+		"source": "ecfr-part97"
 	},
 	{
 		"id": "lw-bcast",
@@ -107,9 +107,9 @@
 		"layer": "amateur",
 		"region": "radio",
 		"minLod": 3,
-		"reqLicense": "technician",
-		"note": "630 m: MF band shared with maritime; 5 W EIRP.",
-		"source": "fcc-part97"
+		"reqLicense": "general",
+		"note": "630 m: MF band next to the maritime frequencies, General class and up. Limited to 5 W EIRP (1 W in the part of Alaska near Russia) from a transmitter of at most 500 W PEP.",
+		"source": "ecfr-part97"
 	},
 	{
 		"id": "navtex",
@@ -182,14 +182,21 @@
 	{
 		"id": "ham60m",
 		"name": "60 m",
-		"hz": 5368000,
-		"band": [5330500, 5406500],
+		"hz": 5359000,
+		"band": [5330600, 5406400],
+		"segments": [
+			[5330600, 5333400],
+			[5346600, 5349400],
+			[5351500, 5366500],
+			[5371600, 5374400],
+			[5403600, 5406400]
+		],
 		"layer": "amateur",
 		"region": "radio",
 		"minLod": 3,
 		"reqLicense": "general",
-		"note": "60 m: five fixed USB channels; 100 W ERP, General and up.",
-		"source": "fcc-part97"
+		"note": "60 m: four fixed channels (5.332, 5.348, 5.373, and 5.405 MHz) at up to 100 W ERP, plus the segment from 5.3515 to 5.3665 MHz at up to 9.15 W ERP. General class and up. The segment replaced a fifth channel in 2026.",
+		"source": "ecfr-part97"
 	},
 	{
 		"id": "sw-49m",
@@ -472,7 +479,7 @@
 		"region": "radio",
 		"minLod": 3,
 		"reqLicense": "unlicensed",
-		"note": "Multi-Use Radio Service (five license-free VHF channels, 2 W: three at 151.82–151.94 MHz and two at 154.57–154.60 MHz. The ~2.6 MHz between them is other VHF land-mobile, not MURS. Like FRS but lower in frequency, with better outdoor range.",
+		"note": "Multi-Use Radio Service: five license-free VHF channels at 2 W, three at 151.82–151.94 MHz and two at 154.57–154.60 MHz. The ~2.6 MHz between them is other VHF land-mobile, not MURS. Like FRS but lower in frequency, with better outdoor range.",
 		"source": "fcc-part97"
 	},
 	{
@@ -738,7 +745,7 @@
 		"region": "microwave",
 		"minLod": 3,
 		"reqLicense": "technician",
-		"note": "33 cm (902–928 MHz): amateur is *secondary* here. You share the 915 MHz ISM band (LoRa, smart meters, Z-Wave, cordless phones) and must accept their interference, and you must not interfere with the primary federal radar and Location & Monitoring Service. New ham: listen first, expect a high noise floor, and favour weak-signal/digital modes away from the busy band centre. All modes for Technician and up.",
+		"note": "33 cm (902–928 MHz): amateur is secondary here. You share the 915 MHz ISM band (LoRa, smart meters, Z-Wave, cordless phones) and must accept their interference, and you must not interfere with the primary federal radar and Location & Monitoring Service. New ham: listen first, expect a high noise floor, and favour weak-signal/digital modes away from the busy band centre. All modes for Technician and up.",
 		"source": "fcc-part97"
 	},
 	{
@@ -1357,7 +1364,7 @@
 		"layer": "navigation",
 		"region": "infrared",
 		"minLod": 3,
-		"note": "LIDAR: pulsed near-infrared light (commonly 905 nm; some automotive units use 1550 nm) for self-driving perception and 3-D mapping. Note it's *light*, not the 77 GHz radio of automotive radar.",
+		"note": "LIDAR: pulsed near-infrared light (commonly 905 nm; some automotive units use 1550 nm) for self-driving perception and 3-D mapping. Note it's light, not the 77 GHz radio of automotive radar.",
 		"source": "nasa-ems"
 	},
 	{

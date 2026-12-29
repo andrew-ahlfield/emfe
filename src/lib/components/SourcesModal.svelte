@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { referencedSources } from '$lib/data/loader';
 
 	const sources = referencedSources();
@@ -36,7 +37,8 @@
 			<div class="eyebrow">Data sources</div>
 			<p class="lead">
 				The primary references for the whole dataset. Individual allocations may cite an additional
-				source in their detail card.
+				source in their detail card. You can also read the whole chart
+				<a href={resolve('/table')}>as tables</a>.
 			</p>
 			<ul>
 				{#each sources as s (s.id)}
@@ -220,10 +222,12 @@
 		margin-bottom: 0;
 	}
 	/* Credit links match the data-source links above for a consistent link style. */
+	.lead a,
 	.credit a {
 		color: var(--layer-navigation);
 		text-decoration: none;
 	}
+	.lead a:hover,
 	.credit a:hover {
 		text-decoration: underline;
 	}

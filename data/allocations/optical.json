@@ -158,7 +158,7 @@
 		"layer": "science",
 		"region": "visible",
 		"minLod": 3,
-		"note": "The Balmer series of atomic hydrogen in a discharge tube, Hα (656 nm, red), Hβ (486 nm, cyan), Hγ (434 nm) and Hδ (410 nm, violet), mixing to a pink glow; Hα alone is the deep red of the Sun’s chromosphere and glowing nebulae. (Note: a hydrogen *flame* is nearly invisible, pale blue. The orange of an ordinary fire is incandescent soot, a blackbody, not hydrogen.)",
+		"note": "The Balmer series of atomic hydrogen in a discharge tube, Hα (656 nm, red), Hβ (486 nm, cyan), Hγ (434 nm) and Hδ (410 nm, violet), mixing to a pink glow; Hα alone is the deep red of the Sun’s chromosphere and glowing nebulae. (Note: a hydrogen flame is nearly invisible, pale blue. The orange of an ordinary fire is incandescent soot, a blackbody, not hydrogen.)",
 		"source": "nist-asd",
 		"optical": "gas"
 	},

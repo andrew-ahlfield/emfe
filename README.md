@@ -144,6 +144,14 @@ report & approval → `main` → `prod`) lives in
 [`CLAUDE.md`](CLAUDE.md#release-process) so it stays in the working context of the
 agent that runs it. This section is the deploy _topology_ it refers back to.
 
+## Reading it as text
+
+The chart is visual, so the same data is also published as text, prerendered from
+[`data/`](data/) by [`src/lib/reference/`](src/lib/reference/): Markdown at `/index.md`, `/signals.md`,
+and `/allocations.md`; JSON at `/data/signals.json` and `/data/allocations.json`; and one HTML page
+of tables at `/table`. `static/llms.txt` indexes them. A request for `/` with `Accept: text/markdown`
+gets `/index.md` ([`netlify/edge-functions/markdown.ts`](netlify/edge-functions/markdown.ts)).
+
 ## Brand & style
 
 Visual identity carried over from the prototype (`moodboards/`):

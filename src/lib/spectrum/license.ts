@@ -73,11 +73,17 @@ const SUBBAND_PLANS_MHZ: Record<
 			[3.8, 4.0, 'general', 'phone']
 		]
 	},
-	// 60 m: five fixed USB channels (General and up); voice, CW and data all allowed,
-	// so the strip reads as a single General phone span across the channel group.
+	// 60 m: four fixed 2.8 kHz channels and one contiguous segment (General and up), with gaps
+	// between them; voice, CW and data all allowed. Matches the allocation's `segments`.
 	ham60m: {
-		band: [5.3305, 5.4065],
-		segs: [[5.3305, 5.4065, 'general', 'phone']]
+		band: [5.3306, 5.4064],
+		segs: [
+			[5.3306, 5.3334, 'general', 'phone'],
+			[5.3466, 5.3494, 'general', 'phone'],
+			[5.3515, 5.3665, 'general', 'phone'],
+			[5.3716, 5.3744, 'general', 'phone'],
+			[5.4036, 5.4064, 'general', 'phone']
+		]
 	},
 	ham40m: {
 		band: [7.0, 7.3],
@@ -228,7 +234,7 @@ const LEGAL_MAX_POWER = '1500 W PEP';
 const HAM_POWER_EXCEPTIONS: Record<string, string> = {
 	ham2200m: '1 W EIRP', // 135.7–137.8 kHz
 	ham630m: '5 W EIRP', // 472–479 kHz
-	ham60m: '100 W ERP', // per channel, referenced to a half-wave dipole
+	ham60m: '100 W ERP (9.15 W ERP from 5.3515 to 5.3665 MHz)', // §97.313(i), re a half-wave dipole
 	ham30m: '200 W PEP' // 10.100–10.150 MHz, all classes
 };
 

@@ -29,6 +29,7 @@ describe('allocations loader', () => {
 			.map((s) => s.id)
 			.sort();
 		expect(ids).toEqual([
+			'ecfr-part97',
 			'fcc-part97',
 			'fcc-tofa',
 			'fireworks-chem',

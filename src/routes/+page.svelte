@@ -256,6 +256,20 @@
 				url: 'https://emfe.exagrow.com/',
 				license: 'https://creativecommons.org/licenses/by/4.0/',
 				isAccessibleForFree: true,
+				distribution: [
+					{
+						'@type': 'DataDownload',
+						name: 'Signals and uses',
+						encodingFormat: 'application/json',
+						contentUrl: 'https://emfe.exagrow.com/data/signals.json'
+					},
+					{
+						'@type': 'DataDownload',
+						name: 'Radio frequency allocations',
+						encodingFormat: 'application/json',
+						contentUrl: 'https://emfe.exagrow.com/data/allocations.json'
+					}
+				],
 				creator: { '@type': 'Organization', name: 'Exagrow', url: 'https://exagrow.com/' },
 				keywords: [
 					'electromagnetic spectrum',
@@ -280,6 +294,8 @@
 	/>
 	<link rel="canonical" href="https://emfe.exagrow.com/" />
 	<meta name="robots" content="index, follow, max-image-preview:large" />
+	<!-- The chart as text, for agents and anyone who would rather read (see lib/reference). -->
+	<link rel="alternate" type="text/markdown" href="https://emfe.exagrow.com/index.md" />
 
 	<!-- Open Graph / social + AI surfaces -->
 	<meta property="og:type" content="website" />
