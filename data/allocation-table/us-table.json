@@ -166,7 +166,7 @@
 			"federal": false,
 			"primary": ["FIXED"],
 			"secondary": ["Amateur"],
-			"note": "60 m: five amateur channels, secondary to Federal fixed."
+			"note": "60 m: four amateur channels and the segment from 5.3515 to 5.3665 MHz, secondary to Federal fixed."
 		},
 		{ "lo": 5410000, "hi": 5900000, "federal": false, "primary": ["FIXED", "MOBILE"] },
 		{

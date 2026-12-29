@@ -87,11 +87,13 @@ describe('privilegeStrip', () => {
 	});
 
 	it('keeps every plan ordered and spanning the full band', () => {
-		for (const segs of Object.values(HAM_SUBBANDS)) {
+		for (const [id, segs] of Object.entries(HAM_SUBBANDS)) {
 			expect(segs[0].from).toBe(0);
 			expect(segs[segs.length - 1].to).toBe(1);
 			for (let i = 1; i < segs.length; i++) {
-				expect(segs[i].from).toBeCloseTo(segs[i - 1].to, 5);
+				// 60 m is channelised, so it alone has gaps.
+				if (id === 'ham60m') expect(segs[i].from).toBeGreaterThan(segs[i - 1].to);
+				else expect(segs[i].from).toBeCloseTo(segs[i - 1].to, 5);
 			}
 		}
 	});
@@ -158,9 +160,9 @@ describe('powerLimit', () => {
 	});
 
 	it('quotes the ERP/EIRP ceilings on 60 m and the LF/VLF bands', () => {
-		expect(powerLimit('ham60m', 'general')).toBe('100 W ERP');
-		expect(powerLimit('ham630m', 'technician')).toBe('5 W EIRP');
-		expect(powerLimit('ham2200m', 'technician')).toBe('1 W EIRP');
+		expect(powerLimit('ham60m', 'general')).toMatch(/^100 W ERP .*9\.15 W ERP/);
+		expect(powerLimit('ham630m', 'general')).toBe('5 W EIRP');
+		expect(powerLimit('ham2200m', 'general')).toBe('1 W EIRP');
 	});
 
 	it('holds a Technician to 200 W on their HF segments but full power on VHF', () => {

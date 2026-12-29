@@ -269,11 +269,11 @@ const MARINE: Channel[] = (
 	...(n === '16' ? { tag: 'distress' as const } : {})
 }));
 
-/** 60 m amateur band: five fixed USB channels (the only ham band that's channelised). */
+/** 60 m amateur band: its four fixed channels (the only ham band that's channelised). Channel 3 gave
+ *  way to the segment from 5.3515 to 5.3665 MHz in 2026; the others keep their usual numbers. */
 const HAM60: Channel[] = [
 	['1', 5.332],
 	['2', 5.348],
-	['3', 5.3585],
 	['4', 5.373],
 	['5', 5.405]
 ].map(([n, mhz]) => ({ n: n as string, hz: (mhz as number) * MHz }));

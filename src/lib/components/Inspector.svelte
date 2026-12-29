@@ -136,7 +136,10 @@
 	/** The operating-mode caption beneath the strip: one label per mode run, or the all-mode line. */
 	let modeCaptions = $derived(
 		segments.length > 0
-			? modeRuns(segments).map((r) => ({ from: r.from, to: r.to, label: MODE_SHORT[r.key] }))
+			? modeRuns(segments)
+					// A 60 m channel is too narrow for a caption; its tooltip still names the mode.
+					.filter((r) => r.to - r.from > 0.06)
+					.map((r) => ({ from: r.from, to: r.to, label: MODE_SHORT[r.key] }))
 			: amateurAllMode
 				? [{ from: 0, to: 1, label: ALL_MODES_LABEL }]
 				: []
